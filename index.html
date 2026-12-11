@@ -476,18 +476,6 @@
     font-size:12.5px;font-weight:700;text-decoration:none;color:var(--ink);
   }
   .plan.pro .pbtn{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
-  .math{
-    margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);
-    overflow:hidden;box-shadow:var(--shadow);
-  }
-  .math .mrow{
-    display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;
-    padding:9px 13px;border-top:1px solid var(--line2);font-size:11.5px;
-  }
-  .math .mrow:first-child{border-top:0;background:var(--card2);font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
-  .math .mrow b{font-weight:700}
-  .math .mrow .n{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;text-align:right}
-  .math .mrow .n.main{color:var(--green);font-weight:700}
   .fine{font-size:10.5px;color:var(--muted);margin-top:10px;line-height:1.6}
   .foot{font-size:10.5px;color:var(--muted);margin-top:18px;line-height:1.7;border-top:1px solid var(--line);padding-top:12px}
 
@@ -1072,9 +1060,9 @@
   <!-- 4. 요금제 -->
   <section class="band" aria-labelledby="priceTitle">
     <div class="band-head">
-      <p class="eyebrow" data-i18n="bandEyebrow">Pricing test · 수익성 검증</p>
-      <h2 id="priceTitle" data-i18n="bandTitle">이 툴이 70곳에서 쓰이면</h2>
-      <p data-i18n="bandSub">월 29,000원 × 70곳 = 월 2,030,000원. 서버·유지비 0원 구조라 매출이 거의 그대로 남습니다. 아래는 실제 배포 때 쓸 요금제 화면입니다.</p>
+      <p class="eyebrow" data-i18n="bandEyebrow">요금제</p>
+      <h2 id="priceTitle" data-i18n="bandTitle">지금 쓸 수 있는 플랜</h2>
+      <p data-i18n="bandSub">2주 무료 베타로 핵심 기능을 모두 써 보시고, 계속 쓰실 때만 프로로 넘어가시면 됩니다.</p>
     </div>
 
     <div class="plans">
@@ -1102,8 +1090,7 @@
       </article>
     </div>
 
-    <div class="math" id="priceMath"></div>
-    <p class="fine" data-i18n="fine">가격과 수요는 검증용 가정입니다. 이 화면에는 실제 결제가 연결되어 있지 않고, 명세서 원문은 어디에도 저장·전송되지 않습니다(거래처별 단가 기준만 이 기기에 저장).</p>
+    <p class="fine" data-i18n="fine">요금제와 베타 조건은 베타 기간 동안 바뀔 수 있습니다. 이 화면에는 실제 결제가 연결되어 있지 않고, 명세서 원문은 어디에도 저장·전송되지 않습니다(거래처별 단가 기준만 이 기기에 저장).</p>
   </section>
 
   <p class="foot" data-i18n="foot">© 2026 PriceLeak Guard · 사장님의 명세서를 위한 1초 감사 · 계산은 전부 이 화면 안에서 실행됩니다.</p>
@@ -1183,8 +1170,8 @@
       msgBtnLab:'거래처 확인 요청 문자 만들기', ctaHint:'적발 내역을 정중한 확인 문구로 1초 만에 만들어 복사합니다.',
       histTitle:'품목별 단가 추이', checkTitle:'내 툴 자체 점검', checkIdle:'아직 실행 전',
       checkFoot:'같은 계산 엔진에 정상·이상 데이터와 영문 인보이스, 달러 센트 계산, 커스텀 세율까지 넣고 결과를 스스로 검증합니다. 단가·합계·중복 판정, 영문 인보이스 문장 추출, 부동소수점 오차 0, 저장소 왕복, 통화 표기 형식을 한 번에 돌립니다. 모두 통과하면 이 화면의 계산은 믿고 쓰셔도 됩니다.',
-      bandEyebrow:'Pricing test · 수익성 검증', bandTitle:'이 툴이 70곳에서 쓰이면',
-      bandSub:'월 29,000원 × 70곳 = 월 2,030,000원. 서버·유지비 0원 구조라 매출이 거의 그대로 남습니다. 아래는 실제 배포 때 쓸 요금제 화면입니다.',
+      bandEyebrow:'요금제', bandTitle:'지금 쓸 수 있는 플랜',
+      bandSub:'2주 무료 베타로 핵심 기능을 모두 써 보시고, 계속 쓰실 때만 프로로 넘어가시면 됩니다.',
       planFreeName:'무료 베타', planFreeTag:'10곳 한정', planFreeUnit:'원 / 2주',
       planFree1:'명세서 2개월치 무제한 대조', planFree2:'단가 인상·계산·중복·품목 변동 4종 감지',
       planFree3:'거래처 확인 문자·이메일 자동 생성', planFree4:'피드백 주시면 3개월 프로 무료',
@@ -1193,7 +1180,7 @@
       planPro1:'거래처 수 제한 없음 · 명세서 12개월 보관', planPro2:'단가 이력 그래프 · 인상 알림',
       planPro3:'월간 절감 리포트 (PDF)', planPro4:'카드 결제 · 언제든 해지',
       planProBtn:'프로 플랜 알림 받기 →',
-      fine:'가격과 수요는 검증용 가정입니다. 이 화면에는 실제 결제가 연결되어 있지 않고, 명세서 원문은 어디에도 저장·전송되지 않습니다(거래처별 단가 기준만 이 기기에 저장).',
+      fine:'요금제와 베타 조건은 베타 기간 동안 바뀔 수 있습니다. 이 화면에는 실제 결제가 연결되어 있지 않고, 명세서 원문은 어디에도 저장·전송되지 않습니다(거래처별 단가 기준만 이 기기에 저장).',
       foot:'© 2026 PriceLeak Guard · 사장님의 명세서를 위한 1초 감사 · 계산은 전부 이 화면 안에서 실행됩니다.',
       sheetTitle:'거래처 확인 요청 문자', sheetDesc:'적발 내역이 그대로 들어간 문구입니다. 필요하면 고쳐서 복사하세요.',
       sheetVendorLab:'거래처 이름 (선택)', sheetVendorPh:'예: ○○식자재',
@@ -1239,8 +1226,8 @@
       msgBtnLab:'Draft a vendor check-in message', ctaHint:'Turns the findings into one polite message you can copy in a second.',
       histTitle:'Unit price trend by item', checkTitle:'Self-check', checkIdle:'Not run yet',
       checkFoot:'The same engine is fed normal and abnormal data, English invoices, dollar-and-cent amounts and custom tax rates, then checks itself. Price, total and duplicate decisions, English sentence extraction, zero floating-point drift, storage round-trip and currency formatting all run in one go. If everything passes, the math on this screen can be trusted.',
-      bandEyebrow:'Pricing test · viability', bandTitle:'If 70 businesses use it',
-      bandSub:'$29/mo × 70 = $2,030/mo. There is no server to run, so almost all of it stays. Below is the pricing screen we would ship.',
+      bandEyebrow:'Pricing', bandTitle:'Plans available now',
+      bandSub:'Try every core feature free for two weeks, then move to Pro only if it earns its keep.',
       planFreeName:'Free beta', planFreeTag:'10 seats', planFreeUnit:'/ 2 weeks',
       planFree1:'Unlimited comparison across two months of invoices', planFree2:'Catches price hikes, math errors, duplicates and item changes',
       planFree3:'Vendor check-in email or message drafted for you', planFree4:'Send feedback and get 3 months of Pro free',
@@ -1249,7 +1236,7 @@
       planPro1:'Unlimited vendors · 12 months of invoices kept', planPro2:'Price history charts · increase alerts',
       planPro3:'Monthly savings report (PDF)', planPro4:'Card payment · cancel anytime',
       planProBtn:'Notify me about Pro →',
-      fine:'Prices and demand are assumptions for testing. No real payment is connected here, and invoice text is never stored or sent anywhere (only per-vendor unit prices are kept on this device).',
+      fine:'Plans and beta terms may change during the beta. No real payment is connected here, and invoice text is never stored or sent anywhere (only per-vendor unit prices are kept on this device).',
       foot:'© 2026 PriceLeak Guard · a one-second audit for your vendor invoices · every calculation runs inside this screen.',
       sheetTitle:'Vendor check-in message', sheetDesc:'The findings are already in it. Edit it however you like, then copy.',
       sheetVendorLab:'Vendor name (optional)', sheetVendorPh:'e.g. Acme Foods',
@@ -2329,7 +2316,7 @@
   /* ═══════════════════════════════════════════
      3. 렌더링
   ═══════════════════════════════════════════ */
-  var state = { result:null };
+  var state = { result:null, sampleKey:null };
 
   function countRows(text){ return parseTable(text).rows.length; }
 
@@ -3544,11 +3531,13 @@
   };
 
   var SUPPRESS = false;
-  function setTexts(prev, cur){
+  function setTexts(prev, cur, opts){
     SUPPRESS = true;
     $('prevText').value = prev;
     $('curText').value = cur;
     SUPPRESS = false;
+    // 기본 샘플로 채운 화면인지 기록 — 언어를 바꿈 때 그 언어의 기본 샘플로 바꿀지 판단한다
+    state.sampleKey = (opts && opts.sampleKey) ? opts.sampleKey : null;
     setHints();
   }
 
@@ -4371,6 +4360,17 @@
     ].join('\n')
   };
 
+  /* 샘플 6종의 짝(같은 상황의 반대 언어 판)과 원래 금액 단위 */
+  var SAMPLE_CUR = { sampleCafe:'KRW', sampleShop:'KRW', sampleKakao:'KRW',
+                     sampleUsCafe:'USD', sampleShopify:'USD', sampleSlack:'USD' };
+  var SAMPLE_PAIR = { sampleCafe:'sampleUsCafe', sampleShop:'sampleShopify', sampleKakao:'sampleSlack',
+                      sampleUsCafe:'sampleCafe', sampleShopify:'sampleShop', sampleSlack:'sampleKakao' };
+  function sampleData(id){
+    var map = { sampleCafe:SAMPLE_CAFE, sampleShop:SAMPLE_SHOP, sampleKakao:SAMPLE_KAKAO,
+                sampleUsCafe:SAMPLE_US_CAFE, sampleShopify:SAMPLE_SHOPIFY, sampleSlack:SAMPLE_SLACK };
+    return map[id] || null;
+  }
+
   /* ═══════════════════════════════════════════
      6e. 언어 · 통화 · 세율 전환 UI
   ═══════════════════════════════════════════ */
@@ -4414,17 +4414,6 @@
     if($('planProPrice')) $('planProPrice').textContent = E ? '$29' : '29,000';
     if($('betaBtn')) $('betaBtn').setAttribute('href', E ? 'prompt:Can I join the free beta of the invoice audit guard?' : 'prompt:단가 감시기 무료 베타 신청할래');
     if($('proBtn')) $('proBtn').setAttribute('href', E ? 'prompt:Let me know when the Pro plan of the invoice audit guard is out' : 'prompt:단가 감시기 프로 플랜 나오면 알려줘');
-    var m = $('priceMath');
-    if(!m) return;
-    m.innerHTML = E
-      ? '<div class="mrow"><span>Customers</span><span class="n">Monthly</span><span class="n">Yearly</span></div>'
-        + '<div class="mrow"><b>10</b><span class="n">$290</span><span class="n">$3,480</span></div>'
-        + '<div class="mrow"><b>30</b><span class="n">$870</span><span class="n">$10,440</span></div>'
-        + '<div class="mrow"><b>70</b><span class="n main">$2,030</span><span class="n main">$24,360</span></div>'
-      : '<div class="mrow"><span>고객 수</span><span class="n">월 매출</span><span class="n">연 매출</span></div>'
-        + '<div class="mrow"><b>10곳</b><span class="n">290,000원</span><span class="n">3,480,000원</span></div>'
-        + '<div class="mrow"><b>30곳</b><span class="n">870,000원</span><span class="n">10,440,000원</span></div>'
-        + '<div class="mrow"><b>70곳</b><span class="n main">2,030,000원</span><span class="n main">24,360,000원</span></div>';
   }
 
   function applyLang(){
@@ -4490,12 +4479,34 @@
   function setLang(lang){
     var next = (lang === 'en') ? 'en' : 'ko';
     if(next === LANG) return;
+    var wasSample = state.sampleKey;
+    var hasData = !!($('prevText').value.trim() || $('curText').value.trim());
+    var swapKey = (wasSample && SAMPLE_PAIR[wasSample] && (SAMPLE_CUR[SAMPLE_PAIR[wasSample]] === 'USD' ? 'en' : 'ko') === next)
+      ? SAMPLE_PAIR[wasSample] : null;
     LANG = next;
-    // 언어를 바꾸면 그 언어의 기본 금액 단위로 맞춰 준다 (KRW ↔ USD). 직접 고른 다른 통화는 그대로.
-    if(LANG === 'en' && CURRENCY === 'KRW') CURRENCY = 'USD';
-    if(LANG === 'ko' && CURRENCY === 'USD') CURRENCY = 'KRW';
+    if(swapKey){
+      // 기본 샘플이 올라가 있는 상태라면 그 언어의 같은 샘플로 통째로 바꾼다.
+      // (원화 샘플이 $28,000.00 처럼 보이던 통화·샘플 불일치 방지)
+      var data = sampleData(swapKey);
+      if(data){
+        if(SAMPLE_CUR[swapKey] && SAMPLE_CUR[swapKey] !== CURRENCY) CURRENCY = SAMPLE_CUR[swapKey];
+        setTexts(data.prev, data.cur, { sampleKey: swapKey });
+      } else { swapKey = null; }
+    } else if(!hasData){
+      // 빈 화면이면 그 언어의 기본 금액 단위로 맞춰 준다
+      CURRENCY = (LANG === 'en') ? 'USD' : 'KRW';
+    }
     savePrefs();
     applyLang();
+    if(swapKey){
+      if($('curText').value.trim()) analyzeNow(true);
+      toast(LANG === 'en' ? 'Switched to the English sample invoices' : '한국어 샘플 명세서로 바꿨습니다');
+    } else if(hasData){
+      // 직접 넣은 데이터는 건드리지 않고 금액 단위도 그대로 둔다
+      toast(LANG === 'en'
+        ? ('Your data stays as is — amounts remain in ' + CUR[CURRENCY].code)
+        : ('넣으신 데이터는 그대로 두고 금액 단위도 ' + CUR[CURRENCY].code + '로 유지했습니다'));
+    }
   }
 
   function setCurrency(code){
@@ -4588,8 +4599,8 @@
       $('csvPane').hidden = false; $('pastePane').hidden = true;
     });
 
-    $('prevText').addEventListener('input', function(){ setHints(); scheduleAnalyze(); });
-    $('curText').addEventListener('input', function(){ setHints(); scheduleAnalyze(); });
+    $('prevText').addEventListener('input', function(){ state.sampleKey = null; setHints(); scheduleAnalyze(); });
+    $('curText').addEventListener('input', function(){ state.sampleKey = null; setHints(); scheduleAnalyze(); });
 
     // ── 샘플 6종 (KO 3 · EN 3) ──
     var SAMPLES = [
@@ -4605,7 +4616,15 @@
       if(!el) return;
       el.addEventListener('click', function(){
         var data = sp[1]();
-        setTexts(data.prev, data.cur);
+        // 샘플은 자기 금액 단위로 열린다 (원화 샘플을 달러 화면에 넣어 $28,000 이 되는 일 방지)
+        var code = SAMPLE_CUR[sp[0]];
+        if(code && code !== CURRENCY){
+          CURRENCY = code;
+          savePrefs();
+          syncCurUI();
+          setHints();
+        }
+        setTexts(data.prev, data.cur, { sampleKey: sp[0] });
         analyzeNow(true);
         toast(LANG === 'en' ? sp[2].en : sp[2].ko);
       });
@@ -4624,6 +4643,7 @@
         if(!f) return;
         readFileSmart(f).then(function(text){
           $(side + 'Text').value = text;
+          state.sampleKey = null;
           nameEl.textContent = '✓ ' + f.name;
           setHints();
           if($('curText').value.trim()) analyzeNow(true);
