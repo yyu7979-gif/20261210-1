@@ -38,14 +38,16 @@ switches the mode for you.
 
 - **CSV export** — the audit report as a CSV file (UTF-8 with BOM, so Excel opens Korean properly):
   summary block, then one row per finding with item, qty, unit price, billed total, amount and note.
-  Where downloads are unavailable (app webviews), the CSV text is copied to the clipboard instead.
+  Where downloads are unavailable (app webviews), the CSV text is copied to the clipboard instead,
+  and where the clipboard is blocked too it is shown in a selectable box to copy by hand.
 - **Print / PDF** — a dedicated print stylesheet prints only the report: header with month, vendor,
   currency, basis and amount caught, the KPIs, findings, and a "calculated on this device" footer.
   Everything else (inputs, samples, pricing, dev screen) is dropped.
 - **"인식이 잘 안 되나요? 양식 제보"** — sits at the bottom of the report and appears under the input
   when a file could not be read. It copies a diagnostic note (version, language, currency, file name,
   what the screen said) — item names and amounts are left out — and can open a GitHub issue with it,
-  or a Pickle prompt for a one-minute reply.
+  or a Pickle prompt for a one-minute reply. If the device blocks copying, the note is shown in a
+  selectable box instead of failing silently.
 
 ## Other features
 
