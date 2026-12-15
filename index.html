@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="거래처 명세서(엑셀·CSV·PDF·카톡·사진)를 넣으면 단가 인상·계산 오류·중복 청구·품목 변동을 1초 안에 대조해 새는 돈을 찾아 줍니다. 파일은 기기 안에서만 열립니다.">
+<meta name="description" content="이번 달 거래처 명세서 하나만 넣어도 합계 계산 오류·중복 청구를 바로 잡고, 지난달 명세서를 더하면 단가 인상·품목 변동까지 대조합니다. 엑셀·PDF·CSV·카톡·사진 모두 지원, 파일은 기기 안에서만 열립니다.">
 <meta property="og:title" content="PriceLeak Guard — 단가·청구 오류 감시기">
-<meta property="og:description" content="지난달과 이번 달 명세서를 대조해 새는 돈을 찾는 1초 감사. 엑셀·PDF·CSV·카톡·종이 사진 모두 지원.">
+<meta property="og:description" content="이번 달 명세서만으로도 계산 오류·중복 청구를 잡고, 지난달을 더하면 단가 인상까지. 엑셀·PDF·CSV·카톡·종이 사진 지원.">
 <title>단가·청구 오류 감시기</title>
 <style>
   :root{
@@ -749,6 +749,71 @@
   }
   .taxrow.dim{opacity:.55}
 
+  /* ── 검사 방식 (이번 달만 / 지난달과 비교) ── */
+  .modeseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:11px}
+  .modeseg button{
+    display:grid;gap:1px;text-align:left;padding:9px 10px;border-radius:11px;min-width:0;
+    border:1px solid var(--line);background:var(--card2);color:var(--muted);
+    transition:background .15s, border-color .15s;
+  }
+  .modeseg button b{font-size:12px;font-weight:800;line-height:1.25;color:var(--ink2);letter-spacing:-.01em}
+  .modeseg button span{font-size:10px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+  @media (min-width:820px){.modeseg{max-width:560px}}
+  .modeseg button.on{background:var(--navy);border-color:var(--navy)}
+  .modeseg button.on b{color:var(--navy-ink)}
+  .modeseg button.on span{color:var(--navy-muted)}
+  @media (prefers-color-scheme: dark){
+    .modeseg button.on{background:var(--accent);border-color:var(--accent)}
+    .modeseg button.on b{color:var(--navy)}
+    .modeseg button.on span{color:#17283F}
+  }
+
+  /* ── 리포트 내보내기 · 피드백 ── */
+  .two.solo{grid-template-columns:1fr}
+  .res-head .res-acts{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto;flex:0 0 auto;max-width:64%}
+  .res-head .res-acts .ghost{margin-left:0;padding:6px 9px;font-size:11px;white-space:nowrap}
+  @media (max-width:620px){
+    .res-head{display:block}
+    .res-head .res-acts{max-width:none;margin:8px 0 0;justify-content:flex-start}
+    .res-head .meta{margin-top:2px}
+  }
+  .fbrow{margin-top:12px;padding:11px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--card2)}
+  .fbrow .fbt{font-size:12px;font-weight:800;color:var(--ink2);line-height:1.3}
+  .fbrow .fbs{font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+  .fbacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .fbacts .ghost,.fbacts a.ghost{padding:6px 9px;font-size:11px;justify-content:center;text-decoration:none}
+  .advlink{
+    margin-top:10px;display:inline-block;font-size:10.5px;color:var(--muted);
+    background:none;border:0;padding:2px 0;cursor:pointer;
+    text-decoration:underline;text-underline-offset:2px;text-align:left;
+  }
+  .advlink:hover{color:var(--accent)}
+  button.lnk,a.lnk{background:none;border:0;padding:0;font:inherit;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .verdict .lnk{color:inherit;font-weight:800;margin-top:3px;display:inline-block}
+
+  /* ── 인쇄 · PDF 저장 (정산·세무 보관용) ── */
+  #printHead{display:none}
+  @media print{
+    @page{margin:13mm 11mm}
+    html,body{background:#fff !important}
+    body{color:#000 !important}
+    .top,.hero,#inputCard,#paperCard,#historyCard,#emptyState,.band,.foot,#checkMount,
+    .res-acts,.ctarow,#fbRow,.overlay,.sheet,.toast,#parseNote,#failFb{display:none !important}
+    main.wrap{max-width:none;width:auto;padding:0;margin:0}
+    #resultSection{display:block !important;margin:0;padding:0}
+    #printHead{display:block;margin:0 0 10px;padding-bottom:6px;border-bottom:1.5px solid #111}
+    #printHead h1{font-size:15pt;line-height:1.25;margin:0 0 2px}
+    #printHead p{font-size:8.5pt;color:#333;margin:1px 0}
+    .res-head{display:none !important}
+    .kpis{grid-template-columns:1.2fr 1fr 1fr;gap:6px;break-inside:avoid}
+    .kpis .kpi:first-child{grid-column:auto}
+    .kpi,.verdict,.formula,.group{box-shadow:none !important;break-inside:avoid}
+    .kpi{border:1px solid #b9b9b9 !important;background:#fff !important}
+    .kval{color:#000 !important}
+    .group .frow{break-inside:avoid}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important;animation:none !important}
   }
@@ -882,8 +947,19 @@
 
     <div class="orline" data-i18n="orLine">명세서를 붙여넣거나 파일로 넣기</div>
 
-    <div class="two">
-      <div class="field" id="prevField">
+    <div class="modeseg" id="modeSeg" role="group" aria-label="검사 방식">
+      <button type="button" data-mode="cur" class="on" aria-pressed="true">
+        <b data-i18n="modeCur">이번 달만 먼저 검사</b>
+        <span data-i18n="modeCurSub">합계 오류·중복 청구 즉시 적발</span>
+      </button>
+      <button type="button" data-mode="compare" aria-pressed="false">
+        <b data-i18n="modeCmp">지난달과 비교</b>
+        <span data-i18n="modeCmpSub">단가 인상·품목 변동까지</span>
+      </button>
+    </div>
+
+    <div class="two" id="fieldGrid">
+      <div class="field" id="prevField" hidden>
         <div class="flabel">
           <label for="prevText"><span data-i18n="prevLab">지난달 명세</span> <span class="badge-opt" id="prevBadge">선택</span></label>
           <label class="filebtn" for="prevFile">📎 <span data-i18n="fileBtn">엑셀·PDF 넣기</span></label>
@@ -906,6 +982,15 @@
     </div>
 
     <p class="csvnote" id="parseNote" hidden></p>
+    <div class="fbrow" id="failFb" hidden>
+      <p class="fbt" data-i18n="fbTitle">인식이 잘 안 되나요? 양식 제보</p>
+      <p class="fbs" id="failFbMsg" data-i18n="failFbSub">올린 파일 이름·증상만 담아 제보 내용을 복사해 드립니다. 명세서 내용(품목·금액)은 넣지 않습니다.</p>
+      <div class="fbacts">
+        <button class="ghost" id="failFbCopy" type="button" data-i18n="fbCopy">📋 제보 내용 복사</button>
+        <a class="ghost" id="failFbIssue" target="_blank" rel="noopener" data-i18n="fbIssue">🐞 GitHub에 제보</a>
+      </div>
+    </div>
+    <p class="lnhint" id="modeHint" hidden></p>
     <p class="csvnote" id="inputNote" data-i18n="inputNote">엑셀(.xlsx·.xls)·CSV·PDF·카톡 글을 <b>그대로</b> 넣으세요. 파일은 이 기기 안에서만 열리고 어디로도 전송되지 않습니다.</p>
 
     <div class="taxbox" id="taxBox">
@@ -931,7 +1016,7 @@
 
     <button class="primary" id="analyzeBtn" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg>
-      <span data-i18n="analyzeBtn">누수 찾기</span>
+      <span id="analyzeBtnLab" data-i18n="analyzeBtn">이번 달 누수 찾기</span>
     </button>
   </section>
 
@@ -961,7 +1046,7 @@
       </button>
     </div>
 
-    <p class="pnote" id="paperNote">사진에서 글자를 자동으로 읽어 오려면 비전 API를 연결해야 합니다. 연결 전에도 <b>사진을 보며 표를 직접 고쳐 적용</b>하는 검수 흐름은 그대로 쓸 수 있습니다.</p>
+    <p class="pnote" id="paperNote">사진에서 글자를 자동으로 읽어 오는 기능은 <b>고급 설정</b>에서 인식 서버를 연결하면 켜집니다. 연결하지 않아도 <b>사진을 보며 표를 직접 고쳐 적용</b>할 수 있습니다.</p>
 
     <div class="paperbody" id="paperEditor" hidden>
       <div class="paperprev"><img id="paperImg" alt="올린 종이 명세서 사진"></div>
@@ -984,28 +1069,10 @@
       </div>
     </div>
 
-    <details class="vis" id="visPanel">
-      <summary data-i18n="visSummary">⚙️ 비전 API 연결 (선택) · 자동 글자 인식</summary>
-      <div class="visbox">
-        <div class="f">
-          <label for="visEndpoint" data-i18n="visEndLab">워커 엔드포인트 URL</label>
-          <input type="text" id="visEndpoint" placeholder="https://my-worker.workers.dev/extract" inputmode="url" autocomplete="off" spellcheck="false">
-        </div>
-        <div class="f">
-          <label for="visKey" data-i18n="visKeyLab">OpenAI 호환 API 키</label>
-          <input type="password" id="visKey" placeholder="sk-... (엔드포인트가 있으면 비워도 됩니다)" autocomplete="off" spellcheck="false">
-        </div>
-        <div class="f">
-          <label for="visModel" data-i18n="visModelLab">모델</label>
-          <input type="text" id="visModel" placeholder="gpt-4o-mini" autocomplete="off" spellcheck="false">
-        </div>
-        <p class="vhint" data-i18n="visHint">
-          워커를 쓰면 사진을 <b>그 워커 한 곳</b>으로 보내고, 키만 넣으면 OpenAI 호환 주소로 직접 보냅니다.
-          두 값 모두 <b>이 기기 세션에만</b> 남고 앱을 닫으면 사라지며, 어디에도 저장되지 않습니다.
-          아무것도 연결하지 않으면 사진은 기기 밖으로 나가지 않습니다.
-        </p>
-      </div>
-    </details>
+    <div id="visMount"></div>
+    <button class="advlink" id="visToggle" type="button" aria-expanded="false" aria-controls="visMount">
+      <span data-i18n="visToggleLab">자동 글자 인식 연결 · 고급 설정</span>
+    </button>
   </section>
 
   <div class="empty" id="emptyState">
@@ -1020,12 +1087,21 @@
 
   <!-- 2. 결과 -->
   <section id="resultSection" hidden aria-live="polite">
+    <div id="printHead">
+      <h1 id="printTitle">명세 감사 리포트</h1>
+      <p id="printMeta"></p>
+      <p id="printFoot"></p>
+    </div>
     <div class="res-head">
       <div>
         <h2 id="resTitle">이번 달 명세 감사 리포트</h2>
         <p class="meta mono" id="resMeta">AUDIT REPORT</p>
       </div>
-      <button class="ghost" id="reAnalyze" type="button" data-i18n="reAnalyze">↻ 다시 분석</button>
+      <div class="res-acts">
+        <button class="ghost" id="csvBtn" type="button" data-i18n="csvBtn">⬇ CSV</button>
+        <button class="ghost" id="printBtn" type="button" data-i18n="printBtn">🖨 인쇄·PDF</button>
+        <button class="ghost" id="reAnalyze" type="button" data-i18n="reAnalyze">↻ 다시 분석</button>
+      </div>
     </div>
 
     <div class="kpis">
@@ -1046,6 +1122,7 @@
       </div>
     </div>
 
+    <p class="csvnote" id="compareNote" hidden></p>
     <p class="formula" id="formula"></p>
     <div class="verdict" id="verdict"></div>
     <div id="findings"></div>
@@ -1056,6 +1133,16 @@
         <span data-i18n="msgBtnLab">거래처 확인 요청 문자 만들기</span>
       </button>
       <p class="ctahint" data-i18n="ctaHint">적발 내역을 정중한 확인 문구로 1초 만에 만들어 복사합니다.</p>
+    </div>
+
+    <div class="fbrow" id="fbRow">
+      <p class="fbt" data-i18n="fbTitle">인식이 잘 안 되나요? 양식 제보</p>
+      <p class="fbs" data-i18n="fbSub">명세서 양식이 다르거나 숫자가 이상하게 읽혔다면 1분만 써 주세요. 올린 파일 이름·증상만 담고, 명세서 내용(품목·금액)은 담지 않습니다.</p>
+      <div class="fbacts">
+        <button class="ghost" id="fbCopy" type="button" data-i18n="fbCopy">📋 제보 내용 복사</button>
+        <a class="ghost" id="fbIssue" target="_blank" rel="noopener" data-i18n="fbIssue">🐞 GitHub에 제보</a>
+        <a class="ghost" id="fbPickle" data-i18n="fbPickle">💬 1분 피드백</a>
+      </div>
     </div>
   </section>
 
@@ -1071,20 +1158,8 @@
     <p class="histfoot" id="histFoot"></p>
   </section>
 
-  <!-- 5. 자체 점검 (개발용 · ?dev=1 일 때만 보임) -->
-  <section class="card" id="checkCard" hidden data-dev-only aria-labelledby="checkTitle">
-    <div class="card-head" style="margin-bottom:10px">
-      <span class="stepno">🛠</span>
-      <h2 id="checkTitle" data-i18n="checkTitle">내 툴 자체 점검</h2>
-      <span class="aside" id="checkAside">총 45종</span>
-    </div>
-    <div class="chk-top">
-      <span class="badge" id="checkBadge" data-i18n="checkIdle">아직 실행 전</span>
-      <button class="ghost run" id="runCheck" type="button">🛠️ <span id="runCheckLab">45종 테스트 실행</span></button>
-    </div>
-    <div class="chk-list" id="checkList" hidden></div>
-    <p class="chk-foot" id="checkFoot" data-i18n="checkFoot">같은 계산 엔진에 정상·이상 데이터와 영문 인보이스, 달러 센트 계산, 커스텀 세율까지 넣고 결과를 스스로 검증합니다. 정상 데이터의 단가·합계·중복 판정, 영문 문장 추출, 부동소수점 오차 0, 저장소 왕복, 통화 표기 형식을 한 번에 돌립니다. 모두 통과하면 이 화면의 계산은 믿고 쓰셔도 됩니다.</p>
-  </section>
+  <!-- 5. 자체 점검 (개발용 · 주소에 ?dev=1 이 있을 때만 JS로 그린다) -->
+  <div id="checkMount"></div>
 
   <!-- 4. 요금제 -->
   <section class="band" aria-labelledby="priceTitle">
@@ -1127,7 +1202,7 @@
     <p class="fine" data-i18n="fine">요금제와 베타 조건은 베타 기간 동안 바뀔 수 있습니다. 이 화면에는 실제 결제가 연결되어 있지 않고, 명세서 원문은 어디에도 저장·전송되지 않습니다(거래처별 단가 기준만 이 기기에 저장).</p>
   </section>
 
-  <p class="foot"><span data-i18n="foot">© 2026 PriceLeak Guard · 사장님의 명세서를 위한 1초 감사 · 계산은 전부 이 화면 안에서 실행됩니다.</span> · <span class="ver">v1.1</span></p>
+  <p class="foot"><span data-i18n="foot">© 2026 PriceLeak Guard · 사장님의 명세서를 위한 1초 감사 · 계산은 전부 이 화면 안에서 실행됩니다.</span> · <span class="ver">v1.2</span></p>
 </main>
 
 <!-- 문자 시트 -->
@@ -1246,12 +1321,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
      0a. 언어(KO/EN) · 통화(KRW/USD/EUR/GBP) · 세율
   ═══════════════════════════════════════════ */
   var LANG = 'ko';
+  var MODE = 'cur';   // 'cur' = 이번 달만 먼저 검사(기본) · 'compare' = 지난달과 비교
   var I18N = {
     ko: {
       docTitle:'단가·청구 오류 감시기',
       appSub:'단가·청구 오류 감시기',
       heroTitle:'거래처 명세서, 이번 달은<br><em>얼마가 새고 있나요?</em>',
-      heroSub:'지난달 명세서와 이번 달 명세서를 <b>엑셀·PDF·CSV·카톡 글 그대로</b> 넣으면 단가 인상·계산 오류·중복 청구·품목 변동을 1초 안에 대조합니다. 파일은 이 기기 안에서만 열립니다.',
+      heroSub:'이번 달 명세서 <b>하나만</b> 넣어도 합계 계산 오류·중복 청구를 바로 잡습니다. 지난달 명세서를 더하면 단가 인상·품목 변동까지 대조합니다. 파일은 이 기기 안에서만 열립니다.',
       chipFiles:'📊 엑셀·PDF',
       chipInc:'단가 인상', chipCalc:'계산 오류', chipDup:'중복 청구', chipVar:'품목 변동',
       s1Title:'명세서 넣기', s1Aside:'엑셀·PDF 파일도 그대로',
@@ -1274,15 +1350,33 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       taxToggleLab:'세금 포함 명세서',
       taxToggleSub:'수량×단가×(1+세율) = 합계로 봅니다 (별도면 그대로 두세요)',
       taxRateLab:'세율 Tax %', taxZero:'0% 별도',
-      analyzeBtn:'누수 찾기',
+      analyzeBtn:'이번 달 누수 찾기',
+      analyzeBtnCmp:'누수 찾기 · 지난달 비교',
+      modeCur:'이번 달만 먼저 검사', modeCurSub:'합계 오류·중복 청구 즉시 적발',
+      modeCmp:'지난달과 비교', modeCmpSub:'단가 인상·품목 변동까지',
+      modeHintPrev:'지난달 명세서도 들어 있어 <b>단가 인상까지</b> 함께 검사합니다.',
+      modeHintCmp:'지난달 명세서가 비어 있으면 이번 달 계산·중복만 검사합니다.',
+      openPrevSlot:'지난달 칸 열기',
+      verdictAddPrev:'지난달 명세도 넣어 단가 인상까지 보기',
+      csvBtn:'⬇ CSV', printBtn:'🖨 인쇄·PDF',
+      printTitleBase:'명세 감사 리포트',
+      printFoot:'PriceLeak Guard · 이 기기 안에서만 계산해 만든 감사 리포트입니다.',
+      fbTitle:'인식이 잘 안 되나요? 양식 제보',
+      fbSub:'명세서 양식이 다르거나 숫자가 이상하게 읽혔다면 1분만 써 주세요. 올린 파일 이름·증상만 담고, 명세서 내용(품목·금액)은 담지 않습니다.',
+      failFbSub:'올린 파일 이름·증상만 담아 제보 내용을 복사해 드립니다. 명세서 내용(품목·금액)은 넣지 않습니다.',
+      fbCopy:'📋 제보 내용 복사', fbIssue:'🐞 GitHub에 제보', fbPickle:'💬 1분 피드백',
+      toastCsv:'CSV 파일을 내려받았습니다', toastCsvCopy:'CSV 내용을 복사했습니다. 엑셀에 붙여넣으세요.',
+      toastCsvFail:'CSV를 만들지 못했습니다', toastPrintEmpty:'먼저 명세서를 검사해 리포트를 만들어 주세요',
+      toastFbCopied:'제보 내용을 복사했습니다', toastFbCopyFail:'제보 내용을 복사하지 못했습니다 — 화면의 글을 직접 복사해 주세요',
       s2Title:'종이 명세서 사진', s2Aside:'표로 옮겨 검수 후 적용',
       paperDrop:'종이 명세서 사진 올리기', paperDropSub:'촬영 또는 앨범 선택 · 사진은 기기 안에만',
       paperDemoTitle:'종이 명세서 사진 데모 체험', paperDemoSub:'가상 명세서 이미지 + 표 검수·적용 흐름',
       thItem:'품목', thQty:'수량', thUnit:'단가', thTotal:'합계',
       paperApplyCur:'이번 달 입력에 적용', paperApplyPrev:'지난달에 적용', paperAddRow:'＋ 행 추가', paperReset:'표 비우기',
-      visSummary:'⚙️ 비전 API 연결 (선택) · 자동 글자 인식',
-      visEndLab:'워커 엔드포인트 URL', visKeyLab:'OpenAI 호환 API 키', visModelLab:'모델',
-      visHint:'워커를 쓰면 사진을 <b>그 워커 한 곳</b>으로 보내고, 키만 넣으면 OpenAI 호환 주소로 직접 보냅니다. 두 값 모두 <b>이 기기 세션에만</b> 남고 앱을 닫으면 사라지며, 어디에도 저장되지 않습니다. 아무것도 연결하지 않으면 사진은 기기 밖으로 나가지 않습니다.',
+      visSummary:'⚙️ 자동 글자 인식 연결 (선택)',
+      visEndLab:'인식 서버 주소 (선택)', visKeyLab:'API 키', visModelLab:'모델',
+      visHint:'자동 글자 인식은 사진을 이 화면 밖으로 보내야 합니다. 인식 서버를 쓰면 <b>그 서버 한 곳</b>으로만, 키만 넣으면 호환 주소로 직접 보냅니다. 두 값은 <b>이 세션에만</b> 남고 앱을 닫으면 사라집니다. 아무것도 연결하지 않으면 사진은 기기 밖으로 나가지 않습니다.',
+      visToggleLab:'자동 글자 인식 연결 · 고급 설정', visToggleClose:'고급 설정 접기',
       emptyH:'이 감시기가 찾는 4가지 누수',
       empty1:'<b>단가 슬쩍 인상</b>지난달 대비 오른 단가와 이번 달 추가 손실액',
       empty2:'<b>합계 계산 오류</b>수량 × 단가 ≠ 청구 합계, 1센트 단위까지',
@@ -1314,7 +1408,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       docTitle:'PriceLeak Guard — invoice audit',
       appSub:'Invoice & price audit guard',
       heroTitle:'Vendor invoices —<br><em>how much is leaking this month?</em>',
-      heroSub:'Paste last month\u2019s invoice and this month\u2019s, or drop the <b>Excel / PDF / CSV / chat text</b> in as is — it compares price hikes, math errors, duplicate charges and item changes in a second. Files are opened on this device only.',
+      heroSub:'This month\u2019s invoice <b>on its own</b> is enough to catch math errors and duplicate charges. Add last month\u2019s and price hikes and item changes get compared too. Files are opened on this device only.',
       chipFiles:'📊 Excel · PDF',
       chipInc:'Price hikes', chipCalc:'Math errors', chipDup:'Duplicates', chipVar:'Item changes',
       s1Title:'Add an invoice', s1Aside:'Excel · PDF welcome',
@@ -1337,15 +1431,33 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       taxToggleLab:'Invoice includes tax',
       taxToggleSub:'Qty × unit price × (1 + rate) = total. Leave it off when tax is billed separately.',
       taxRateLab:'Tax rate %', taxZero:'0% none',
-      analyzeBtn:'Find the leak',
+      analyzeBtn:'Find this month\u2019s leak',
+      analyzeBtnCmp:'Find the leak · vs last month',
+      modeCur:'This month only', modeCurSub:'Math errors and duplicates, caught now',
+      modeCmp:'Compare with last month', modeCmpSub:'Adds price hikes and item changes',
+      modeHintPrev:'Last month\u2019s invoice is loaded too, so <b>price hikes are checked</b> as well.',
+      modeHintCmp:'With no last-month invoice this only checks this month\u2019s math and duplicates.',
+      openPrevSlot:'Open the last-month box',
+      verdictAddPrev:'Add last month to check price hikes too',
+      csvBtn:'⬇ CSV', printBtn:'🖨 Print / PDF',
+      printTitleBase:'Invoice audit report',
+      printFoot:'PriceLeak Guard · made on this device, never sent anywhere.',
+      fbTitle:'Did it not read your invoice? Report the format',
+      fbSub:'If your statement looks different or the numbers came out odd, one minute helps. The note carries only the file name and what went wrong \u2014 never the items or amounts.',
+      failFbSub:'Copies a report with just the file name and what went wrong \u2014 never the items or amounts.',
+      fbCopy:'📋 Copy report', fbIssue:'🐞 Report on GitHub', fbPickle:'💬 One-minute feedback',
+      toastCsv:'CSV downloaded', toastCsvCopy:'CSV copied \u2014 paste it into Excel',
+      toastCsvFail:'Could not build the CSV', toastPrintEmpty:'Run an invoice first to build the report',
+      toastFbCopied:'Report copied', toastFbCopyFail:'Could not copy \u2014 select the text on screen and copy it',
       s2Title:'Paper invoice photo', s2Aside:'Transcribe, check, apply',
       paperDrop:'Upload a paper invoice photo', paperDropSub:'Camera or album · stays on this device',
       paperDemoTitle:'Try the paper invoice demo', paperDemoSub:'Sample invoice image + table check & apply',
       thItem:'Item', thQty:'Qty', thUnit:'Price', thTotal:'Total',
       paperApplyCur:'Apply to this month', paperApplyPrev:'Apply to last month', paperAddRow:'＋ Add row', paperReset:'Clear table',
-      visSummary:'⚙️ Vision API (optional) · auto text recognition',
-      visEndLab:'Worker endpoint URL', visKeyLab:'OpenAI-compatible API key', visModelLab:'Model',
-      visHint:'With a worker, the photo goes to <b>that worker only</b>; with a key alone it goes straight to an OpenAI-compatible endpoint. Both values live <b>in this session only</b>, vanish when the app closes and are stored nowhere. With nothing connected the photo never leaves the device.',
+      visSummary:'⚙️ Automatic text reading (optional)',
+      visEndLab:'Recognition server address (optional)', visKeyLab:'API key', visModelLab:'Model',
+      visHint:'Automatic reading has to send the photo off this screen. With a recognition server it goes to <b>that server only</b>; with a key alone it goes straight to a compatible endpoint. Both values live <b>in this session only</b> and vanish when the app closes. With nothing connected the photo never leaves the device.',
+      visToggleLab:'Automatic text reading · advanced settings', visToggleClose:'Hide advanced settings',
       emptyH:'Four leaks this guard looks for',
       empty1:'<b>A quiet price hike</b>The unit price that went up, and what it costs you this month',
       empty2:'<b>Math that does not add up</b>Qty × unit price ≠ billed total, down to the cent',
@@ -1376,21 +1488,21 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   };
   var I18N_EXTRA = {
     ko: {
-      paperNoteDef:'사진에서 글자를 자동으로 읽어 오려면 비전 API를 연결해야 합니다. 연결 전에도 <b>사진을 보며 표를 직접 고쳐 적용</b>하는 검수 흐름은 그대로 쓸 수 있습니다.',
+      paperNoteDef:'사진에서 글자를 자동으로 읽어 오는 기능은 <b>고급 설정</b>에서 인식 서버를 연결하면 켜집니다. 연결하지 않아도 <b>사진을 보며 표를 직접 고쳐 적용</b>할 수 있습니다.',
       paperApplyNoteDef:'1초 터치로 품목·수량·단가·합계를 고친 뒤 적용하세요. 이미 있는 행은 중복되지 않게 건너뜁니다.',
-      paperDemoNote:'데모입니다. 실제 자동 글자 인식은 <b>비전 API를 연결한 뒤</b> 동작하며, 지금은 데모 이미지를 보며 <b>표를 고쳐 적용하는 검수 흐름</b>을 그대로 체험할 수 있습니다.',
-      paperLoadedNote:'사진을 불러왔습니다. 비전 API가 연결되지 않아 자동 인식은 하지 않았습니다. 보이는 값을 <b>표에 직접 입력</b>하면 됩니다.',
-      paperBusy:'비전 API로 사진에서 표를 읽는 중입니다…',
+      paperDemoNote:'데모입니다. 실제 자동 글자 인식은 <b>고급 설정에서 인식 서버를 연결한 뒤</b> 동작하며, 지금은 데모 이미지를 보며 <b>표를 고쳐 적용하는 검수 흐름</b>을 그대로 체험할 수 있습니다.',
+      paperLoadedNote:'사진을 불러왔습니다. 자동 글자 인식이 연결되어 있지 않아 직접 읽지는 않았습니다. 보이는 값을 <b>표에 직접 입력</b>하면 됩니다.',
+      paperBusy:'사진에서 표를 읽는 중입니다…',
       paperNoTable:'표를 찾지 못했습니다',
       paperFailA:'자동 인식을 하지 못했습니다 (',
       paperFailB:'). 이 화면은 외부 통신이 막혀 있을 수 있습니다. <b>표를 직접 입력</b>하거나 데모로 흐름을 확인하세요.'
     },
     en: {
-      paperNoteDef:'Reading the text off a photo needs a vision API connection. Even without one you can still <b>check the table against the photo and apply it</b> by hand.',
+      paperNoteDef:'Automatic text reading turns on once a recognition server is connected under <b>advanced settings</b>. Without one you can still <b>check the table against the photo and apply it</b> by hand.',
       paperApplyNoteDef:'Fix item, qty, unit price or total with a tap, then apply. Rows that are already there are skipped.',
-      paperDemoNote:'This is a demo. Real text recognition runs <b>once a vision API is connected</b>; for now you can try the <b>check-and-apply flow</b> on the sample image.',
-      paperLoadedNote:'Photo loaded. No vision API is connected, so nothing was read automatically — type what you see into the <b>table</b>.',
-      paperBusy:'Reading the table off the photo with the vision API…',
+      paperDemoNote:'This is a demo. Real text recognition runs <b>once a recognition server is connected in advanced settings</b>; for now you can try the <b>check-and-apply flow</b> on the sample image.',
+      paperLoadedNote:'Photo loaded. Automatic reading is not connected, so nothing was read — type what you see into the <b>table</b>.',
+      paperBusy:'Reading the table off the photo…',
       paperNoTable:'No table found in the image',
       paperFailA:'Automatic reading failed (',
       paperFailB:'). This screen may be cut off from outside requests. <b>Type the table in</b> or try the demo.'
@@ -2497,6 +2609,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       ? '<b>'+cc+'</b> ' + (E ? 'rows read' : '개 행 인식')
       : (E ? 'Paste it and the audit starts at once.' : '붙여넣으면 바로 대조합니다.');
     updateParseNote();
+    syncModeUI();
   }
 
   // 3열 표·따옴표 없는 쉼표처럼 열이 밀렸을 때 헤더 힌트를 띄운다
@@ -2645,6 +2758,24 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if(r.vat) f += ' <span class="eq">· ' + (E ? 'tax ' + r.tax + '% included' : '세금 ' + r.tax + '% 포함 기준') + '</span>';
     $('formula').innerHTML = f;
 
+    // 이번 달만 검사했을 때: 지난달 비교로 자연스럽게 이어지는 안내
+    var cn = $('compareNote');
+    if(cn){
+      if(r.hasBase && !r.inc.length && !r.newItems.length && !r.missing.length){
+        cn.hidden = false;
+        cn.innerHTML = (E ? 'Compared with ' + monthLabel(-1) + ' — unit prices are the same and no item changed.'
+                          : monthLabel(-1) + '와 비교했습니다 — 단가가 같고 품목 변동도 없습니다.');
+      } else if(!r.hasBase){
+        cn.hidden = false;
+        cn.innerHTML = (E ? 'Checked this month on its own. Add last month\u2019s invoice to catch price hikes and item changes too. '
+                          : '이번 달 명세만으로 검사했습니다. 지난달 명세서를 더하면 단가 인상·품목 변동까지 잡습니다. ')
+          + '<button class="lnk" type="button" data-act="mode-cmp">' + T('verdictAddPrev') + '</button>';
+      } else {
+        cn.hidden = true;
+        cn.innerHTML = '';
+      }
+    }
+
     // 판정
     var kinds = [];
     if(r.incCount) kinds.push(E ? 'price hikes' : '단가 인상');
@@ -2657,7 +2788,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       v.className = 'verdict warn';
       v.innerHTML = '<svg class="vd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor"/><circle cx="12" cy="12" r="9"/></svg><div>'
         + (E ? 'Only this month’s invoice was checked<small>Add last month’s and price hikes and item changes get caught too.</small>'
-             : '이번 달 명세만 검사했습니다<small>지난달 명세를 넣으면 단가 인상·품목 변동까지 잡습니다.</small>') + '</div>';
+             : '이번 달 명세만 검사했습니다<small>지난달 명세를 넣으면 단가 인상·품목 변동까지 잡습니다.</small>')
+        + '<button class="lnk" type="button" data-act="mode-cmp">' + T('verdictAddPrev') + '</button></div>';
     } else if(r.leak>0){
       v.className = 'verdict';
       v.innerHTML = '<svg class="vd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l9 16H3L12 3z"/><path d="M12 9v4"/><circle cx="12" cy="16" r=".6" fill="currentColor"/></svg><div>'
@@ -2720,6 +2852,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     $('findings').innerHTML = html;
 
     $('msgBtn').disabled = false;
+    refreshFeedbackLinks();
   }
 
   /* ═══════════════════════════════════════════
@@ -2943,7 +3076,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
      5. 자체 점검 18종
   ═══════════════════════════════════════════ */
   /* ═══════════════════════════════════════════
-     5. 자체 점검 45종 (KO/EN, KRW/USD/EUR)
+     5. 자체 점검 (?dev=1 — TEST_COUNT 종, KO/EN, KRW/USD/EUR)
   ═══════════════════════════════════════════ */
   // [한국어, English]
   var TEST_TITLES = [
@@ -4062,6 +4195,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         curSwitched = alignCurrency();
         var curNote = curNoteText(curSwitched);
         setTexts(text, $('curText').value);
+        if(MODE !== 'compare') setMode('compare', true);
         vendorNotice(LANG==='en'
           ? ('<span>✓ Loaded <b>'+latest.ym+'</b> baseline ('+latest.items.length+' items) into the last-month box.'+curNote+'</span>')
           : ('<span>✓ <b>'+latest.ym+'</b> 저장 기준 '+latest.items.length+'품목을 지난달 칸에 불러왔습니다.'+curNote+'</span>'));
@@ -4387,10 +4521,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
 
   function visCfg(){
+    // 고급 설정을 열지 않았으면 입력칸 자체가 없다 — 연결 없음으로 본다
+    var ep = $('visEndpoint'), ky = $('visKey'), md = $('visModel');
     return {
-      endpoint: ($('visEndpoint').value || '').trim(),
-      key: ($('visKey').value || '').trim(),
-      model: ($('visModel').value || '').trim() || 'gpt-4o-mini'
+      endpoint: ep ? (ep.value || '').trim() : '',
+      key: ky ? (ky.value || '').trim() : '',
+      model: (md && (md.value || '').trim()) || 'gpt-4o-mini'
     };
   }
   function visReady(){ var c = visCfg(); return !!(c.endpoint || c.key); }
@@ -4477,7 +4613,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       + '<text x="472" y="232" font-size="14" fill="#68778a" text-anchor="end">'+(E?'Price':'단가')+'</text>'
       + '<text x="600" y="232" font-size="14" fill="#68778a" text-anchor="end">'+(E?'Amount':'금액')+'</text>'
       + body
-      + '<text x="40" y="740" font-size="12" fill="#8b97a7">'+(E?'Demo image · real recognition runs after a vision API is connected':'데모 이미지 · 실제 자동 인식은 비전 API 연결 후 동작')+'</text>'
+      + '<text x="40" y="740" font-size="12" fill="#8b97a7">'+(E?'Demo image · real recognition runs once a recognition server is connected':'데모 이미지 · 실제 자동 인식은 인식 서버 연결 후 동작')+'</text>'
       + '</svg>';
   }
 
@@ -4557,16 +4693,16 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
   function visLoad(){
     try{
-      $('visEndpoint').value = sessionStorage.getItem('plg_vis_endpoint') || '';
-      $('visKey').value = sessionStorage.getItem('plg_vis_key') || '';
-      $('visModel').value = sessionStorage.getItem('plg_vis_model') || '';
+      if($('visEndpoint')) $('visEndpoint').value = sessionStorage.getItem('plg_vis_endpoint') || '';
+      if($('visKey')) $('visKey').value = sessionStorage.getItem('plg_vis_key') || '';
+      if($('visModel')) $('visModel').value = sessionStorage.getItem('plg_vis_model') || '';
     }catch(e){}
   }
   function visSave(){
     try{
-      sessionStorage.setItem('plg_vis_endpoint', $('visEndpoint').value.trim());
-      sessionStorage.setItem('plg_vis_key', $('visKey').value.trim());
-      sessionStorage.setItem('plg_vis_model', $('visModel').value.trim());
+      if($('visEndpoint')) sessionStorage.setItem('plg_vis_endpoint', $('visEndpoint').value.trim());
+      if($('visKey')) sessionStorage.setItem('plg_vis_key', $('visKey').value.trim());
+      if($('visModel')) sessionStorage.setItem('plg_vis_model', $('visModel').value.trim());
     }catch(e){}
   }
 
@@ -4674,6 +4810,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     });
     syncCurUI();
     syncTaxUI();
+    syncModeUI();
+    visRelabel();
+    refreshFeedbackLinks();
     renderPricing();
     setFileChip('prev', fileInfo.prev);
     setFileChip('cur', fileInfo.cur);
@@ -4701,15 +4840,18 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     try{
       localStorage.setItem('plg_lang', LANG);
       localStorage.setItem('plg_cur', CURRENCY);
+      localStorage.setItem('plg_mode', MODE);
     }catch(e){}
   }
   function loadPrefs(){
     try{
       var sl = localStorage.getItem('plg_lang');
       var sc = localStorage.getItem('plg_cur');
+      var sm = localStorage.getItem('plg_mode');
       if(sl === 'en' || sl === 'ko') LANG = sl;
       if(sc && CUR[sc]) CURRENCY = sc;
       else if(LANG === 'en') CURRENCY = 'USD';
+      if(sm === 'compare' || sm === 'cur') MODE = sm;
     }catch(e){}
   }
 
@@ -4967,6 +5109,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     ta.value = text;
     state.sampleKey = null;
     if(info) setFileChip(side, info);
+    if($('failFb')) $('failFb').hidden = true;
     setHints();
     if($('curText').value.trim()) analyzeNow(true);
   }
@@ -4977,6 +5120,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
             : T('fFailXlsx');
     setFileChip(side, { icon:'⚠️', tone:'warn', note:msg });
     toast(msg);
+    showFailFb();
   }
 
   function loadInvoiceFile(side, file){
@@ -5006,6 +5150,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         if(!res || res.chars < 12){
           setFileChip(side, { icon:'📕', name:file.name, tone:'warn', note:T('fScanPdf') });
           toast(T('fScanPdf'));
+          showFailFb();
           return;
         }
         var lines = res.text.split('\n').length;
@@ -5025,7 +5170,340 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     }).catch(function(){
       setFileChip(side, { icon:'⚠️', name:file.name, tone:'warn', note:T('fFailRead') });
       toast(T('fFailRead'));
+      showFailFb();
     });
+  }
+
+  /* ═══════════════════════════════════════════
+     7b. 검사 방식 · 리포트 내보내기 · 제보 동선
+  ═══════════════════════════════════════════ */
+
+  // ── 검사 방식: 이번 달만(기본) / 지난달과 비교 ──
+  function syncModeUI(){
+    var E = (LANG === 'en');
+    Array.prototype.forEach.call(document.querySelectorAll('#modeSeg button'), function(b){
+      var on = b.getAttribute('data-mode') === MODE;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var prevField = $('prevField');
+    if(prevField) prevField.hidden = (MODE !== 'compare');
+    var grid = $('fieldGrid');
+    if(grid) grid.classList.toggle('solo', MODE !== 'compare');
+    var lab = $('analyzeBtnLab');
+    if(lab) lab.textContent = (MODE === 'compare') ? T('analyzeBtnCmp') : T('analyzeBtn');
+    var hint = $('modeHint');
+    if(hint){
+      var hasPrev = !!($('prevText') && $('prevText').value.trim());
+      if(MODE === 'compare' && !hasPrev){
+        hint.hidden = false;
+        hint.innerHTML = '<span>' + T('modeHintCmp') + '</span>';
+      } else if(MODE === 'cur' && hasPrev){
+        hint.hidden = false;
+        hint.innerHTML = '<span>' + T('modeHintPrev') + '</span>'
+          + '<button class="lnk" type="button" data-act="open-prev">' + T('openPrevSlot') + '</button>';
+      } else {
+        hint.hidden = true;
+        hint.innerHTML = '';
+      }
+    }
+  }
+
+  function setMode(m, silent){
+    var next = (m === 'compare') ? 'compare' : 'cur';
+    var changed = (next !== MODE);
+    MODE = next;
+    if(changed) savePrefs();
+    syncModeUI();
+    if(changed && !silent){
+      toast(MODE === 'compare'
+        ? (LANG === 'en' ? 'Comparing with last month' : '지난달 명세서와 비교합니다')
+        : (LANG === 'en' ? 'Checking this month only' : '이번 달 명세서만 검사합니다'));
+    }
+  }
+
+  // ── 개발용 자체 점검 화면: 주소에 ?dev=1 이 있을 때만 DOM에 그린다 ──
+  function mountCheck(){
+    var mount = $('checkMount');
+    if(!mount || !IS_DEV || mount.childElementCount) return;
+    var E = (LANG === 'en');
+    mount.innerHTML =
+      '<section class="card" id="checkCard" aria-labelledby="checkTitle">'
+      + '<div class="card-head" style="margin-bottom:10px">'
+      + '<span class="stepno">🛠</span>'
+      + '<h2 id="checkTitle" data-i18n="checkTitle">' + esc(T('checkTitle')) + '</h2>'
+      + '<span class="aside" id="checkAside"></span>'
+      + '</div>'
+      + '<div class="chk-top">'
+      + '<span class="badge" id="checkBadge" data-i18n="checkIdle">' + esc(T('checkIdle')) + '</span>'
+      + '<button class="ghost run" id="runCheck" type="button">🛠️ <span id="runCheckLab"></span></button>'
+      + '</div>'
+      + '<div class="chk-list" id="checkList" hidden></div>'
+      + '<p class="chk-foot" id="checkFoot" data-i18n="checkFoot"></p>'
+      + '</section>';
+    if($('runCheck')) $('runCheck').addEventListener('click', runCheck);
+    var lab = $('runCheckLab');
+    if(lab) lab.textContent = E ? ('Run ' + TEST_COUNT + ' tests') : (TEST_COUNT + '종 테스트 실행');
+    var aside = $('checkAside');
+    if(aside) aside.textContent = E ? (TEST_COUNT + ' tests') : ('총 ' + TEST_COUNT + '종');
+    applyLang();
+  }
+
+  // ── 사진 자동 인식(고급 설정): 기본 화면에는 만들지 않고, 눌렀을 때만 그린다 ──
+  function mountVis(){
+    var mount = $('visMount');
+    if(!mount || mount.childElementCount) return;
+    mount.innerHTML =
+      '<details class="vis" id="visPanel" open>'
+      + '<summary></summary>'
+      + '<div class="visbox">'
+      + '<div class="f"><label for="visEndpoint"></label>'
+      + '<input type="text" id="visEndpoint" inputmode="url" autocomplete="off" spellcheck="false"></div>'
+      + '<div class="f"><label for="visKey"></label>'
+      + '<input type="password" id="visKey" autocomplete="off" spellcheck="false"></div>'
+      + '<div class="f"><label for="visModel"></label>'
+      + '<input type="text" id="visModel" autocomplete="off" spellcheck="false"></div>'
+      + '<p class="vhint"></p>'
+      + '</div></details>';
+    visLoad();
+    ['visEndpoint','visKey','visModel'].forEach(function(id){
+      var el = $(id);
+      if(el) el.addEventListener('input', visSave);
+    });
+    visRelabel();
+  }
+
+  function visRelabel(){
+    var panel = $('visPanel');
+    if(!panel) return;
+    var E = (LANG === 'en');
+    var sum = panel.querySelector('summary');
+    if(sum) sum.textContent = T('visSummary');
+    var labs = panel.querySelectorAll('.visbox label');
+    if(labs[0]) labs[0].textContent = T('visEndLab');
+    if(labs[1]) labs[1].textContent = T('visKeyLab');
+    if(labs[2]) labs[2].textContent = T('visModelLab');
+    var ep = $('visEndpoint');
+    if(ep) ep.placeholder = 'https://…/extract';
+    var key = $('visKey');
+    if(key) key.placeholder = E ? 'empty is fine when a server is set' : '서버 주소가 있으면 비워도 됩니다';
+    var mod = $('visModel');
+    if(mod) mod.placeholder = E ? 'default model' : '기본 모델';
+    var hint = panel.querySelector('.vhint');
+    if(hint) hint.innerHTML = T('visHint');
+    var btn = $('visToggle');
+    if(btn){
+      var open = !!$('visMount').childElementCount;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var inner = btn.querySelector('span') || btn;
+      inner.textContent = open ? T('visToggleClose') : T('visToggleLab');
+    }
+  }
+
+  function visToggle(){
+    var mount = $('visMount');
+    if(!mount) return;
+    if(mount.childElementCount){
+      mount.innerHTML = '';
+      visRelabel();
+      return;
+    }
+    mountVis();
+    var panel = $('visPanel');
+    if(panel) panel.open = true;
+    if($('visEndpoint')) setTimeout(function(){ try{ $('visEndpoint').focus(); }catch(e){} }, 60);
+  }
+
+  // ── 리포트 CSV 내보내기 (정산·세무 보관용) ──
+  function csvCell(v){
+    var s = String(v === undefined || v === null ? '' : v);
+    if(/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function csvAmount(n){
+    // 분석 결과는 이미 화면 단위(원·달러) 값이다 — 최소 단위 변환을 다시 하지 않는다
+    var d = curDef();
+    var v = (typeof n === 'number' && isFinite(n)) ? n : 0;
+    return d.frac ? v.toFixed(2) : String(Math.round(v));
+  }
+  function csvQty(n){
+    if(typeof n !== 'number' || !isFinite(n)) return '';
+    return String(Math.round(n * 100) / 100);
+  }
+  function reportCsv(r){
+    var E = (LANG === 'en');
+    var d = curDef();
+    var vendor = vendorName();
+    var rows = [];
+    rows.push([E ? 'PriceLeak Guard audit report' : '단가·청구 오류 감사 리포트']);
+    rows.push([E ? 'Month' : '대상 월', YM]);
+    rows.push([E ? 'Vendor' : '거래처', vendor || (E ? '(none)' : '(없음)')]);
+    rows.push([E ? 'Compared with' : '비교 기준', r.hasBase ? monthLabel(-1) : (E ? 'this month only' : '이번 달 단독')]);
+    rows.push([E ? 'Currency' : '통화', d.code]);
+    rows.push([E ? 'Tax' : '세금', r.vat ? (r.tax + '%') : (E ? 'excluded' : '별도')]);
+    rows.push([E ? 'Created' : '만든 시각', new Date().toISOString().replace('T', ' ').slice(0, 16)]);
+    rows.push([]);
+    rows.push([E ? 'Summary' : '요약', E ? 'Amount' : '금액', E ? 'Count' : '건수', E ? 'Note' : '비고']);
+    rows.push([E ? 'Billed this month' : '이번 달 청구 합계', csvAmount(r.curTotal)]);
+    rows.push([E ? 'Caught (leak)' : '적발 합계', csvAmount(r.leak)]);
+    rows.push([E ? 'Price hikes' : '단가 인상', csvAmount(r.incSum), r.inc.length]);
+    rows.push([E ? 'Math errors' : '계산 오류', csvAmount(r.calcSum), r.calc.length]);
+    rows.push([E ? 'Duplicate charges' : '중복 청구', csvAmount(r.dupSum), r.dup.length]);
+    rows.push([E ? 'New items' : '신규 품목', '', r.newItems.length]);
+    rows.push([E ? 'Missing items' : '누락 품목', '', r.missing.length]);
+    rows.push([]);
+    rows.push([E ? 'Kind' : '구분', E ? 'Item' : '품목', E ? 'Qty' : '수량', E ? 'Unit price' : '단가',
+               E ? 'Billed total' : '청구 합계', E ? 'Amount' : '차이·손실', E ? 'Note' : '비고']);
+    r.inc.forEach(function(x){
+      rows.push([E ? 'Price hike' : '단가 인상', x.name, csvQty(x.qty), csvAmount(x.curUnit), '', csvAmount(x.extra),
+        (E ? 'was ' : '지난달 ') + csvAmount(x.baseUnit) + ' → ' + csvAmount(x.curUnit) + ' (+' + pct(x.rate) + ')']);
+    });
+    r.calc.forEach(function(c){
+      rows.push([E ? 'Math error' : '계산 오류', c.name, csvQty(c.qty), csvAmount(c.unit), csvAmount(c.total),
+        (c.diff > 0 ? '+' : '-') + csvAmount(Math.abs(c.diff)),
+        (E ? 'expected ' : '정답 ') + csvAmount(c.expected) + (c.tax ? (E ? ' incl. tax ' + c.tax + '%' : ' 세금 ' + c.tax + '% 포함') : '')]);
+    });
+    r.dup.forEach(function(x){
+      rows.push([E ? 'Duplicate' : '중복 의심', x.name, '', '', csvAmount(x.total), csvAmount(x.total),
+        x.date ? (E ? 'twice on ' + x.date : '같은 날짜 ' + x.date + ' 2회') : (E ? 'twice' : '2회')]);
+    });
+    r.newItems.forEach(function(x){
+      rows.push([E ? 'New' : '신규', x.name, csvQty(x.qty), x.unit ? csvAmount(x.unit) : '',
+        x.total ? csvAmount(x.total) : '', '', '']);
+    });
+    r.missing.forEach(function(x){
+      rows.push([E ? 'Missing' : '누락', x.name, '', x.unit ? csvAmount(x.unit) : '', '', '', '']);
+    });
+    if(r.declared){
+      rows.push([E ? 'Invoice total mismatch' : '명세서 합계 불일치', '', '', '', csvAmount(r.declared.sum),
+        (r.declared.diff > 0 ? '+' : '-') + csvAmount(Math.abs(r.declared.diff)),
+        (E ? 'stated ' : '표기 ') + csvAmount(r.declared.declared)]);
+    }
+    rows.push([]);
+    rows.push([E ? 'Note' : '참고',
+      E ? 'Every figure was calculated on this device. The invoice text itself is never stored.'
+        : '모든 숫자는 이 기기 안에서 계산했습니다. 명세서 원문은 저장하지 않습니다.']);
+    return rows.map(function(row){ return row.map(csvCell).join(','); }).join('\r\n');
+  }
+
+  function canDownload(){
+    try{
+      return (location.protocol === 'http:' || location.protocol === 'https:' || location.protocol === 'file:')
+        && typeof Blob !== 'undefined' && !!URL.createObjectURL;
+    }catch(e){ return false; }
+  }
+
+  function downloadText(name, text, mime){
+    try{
+      var blob = new Blob([text], { type: mime });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){
+        try{ URL.revokeObjectURL(url); }catch(e){}
+        if(a.parentNode) a.parentNode.removeChild(a);
+      }, 1500);
+      return true;
+    }catch(e){ return false; }
+  }
+
+  function exportCsv(){
+    var r = state.result;
+    if(!r){ toast(T('toastPrintEmpty')); return; }
+    var text = '\ufeff' + reportCsv(r);
+    var vendor = String(vendorName() || '').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 24);
+    var name = 'PLG_' + YM + (vendor ? '_' + vendor : '') + '.csv';
+    if(canDownload() && downloadText(name, text, 'text/csv;charset=utf-8')){
+      toast(T('toastCsv'));
+      return;
+    }
+    copyText(text).then(function(ok){ toast(ok ? T('toastCsvCopy') : T('toastCsvFail')); });
+  }
+
+  // ── 리포트 인쇄·PDF 저장 ──
+  function fillPrintHead(){
+    var r = state.result;
+    if(!r) return;
+    var E = (LANG === 'en');
+    var vendor = vendorName();
+    var title = $('printTitle');
+    if(title) title.textContent = monthLabel(0) + ' ' + T('printTitleBase') + (vendor ? ' · ' + vendor : '');
+    var meta = $('printMeta');
+    if(meta){
+      meta.textContent = 'AUDIT REPORT · ' + YM + ' · ' + curDef().code + ' · '
+        + (r.hasBase ? monthLabel(-1) : (E ? 'this month only' : '이번 달 단독'))
+        + (r.vat ? (' · ' + (E ? 'tax ' : '세금 ') + r.tax + '%') : '')
+        + ' · ' + (E ? 'leaking ' : '적발 ') + money(r.leak);
+    }
+    var foot = $('printFoot');
+    if(foot){
+      foot.textContent = T('printFoot') + ' · ' + new Date().toISOString().slice(0, 10)
+        + (vendor ? ' · ' + vendor : '');
+    }
+  }
+
+  function printReport(){
+    if(!state.result){ toast(T('toastPrintEmpty')); return; }
+    fillPrintHead();
+    try{ window.print(); }catch(e){ toast(T('toastPrintEmpty')); }
+  }
+
+  // ── 인식 실패·리포트 하단 제보 동선 ──
+  function fbFacts(){
+    var E = (LANG === 'en');
+    var lines = [];
+    lines.push(E ? '[PriceLeak Guard v1.2 report]' : '[단가·청구 오류 감시기 v1.2 제보]');
+    lines.push('- v1.2 · ' + (E ? 'EN' : 'KO') + ' · ' + curDef().code + ' · ' + YM);
+    var info = fileInfo.cur || fileInfo.prev;
+    lines.push((E ? '- File: ' : '- 올린 파일: ') + ((info && info.name) ? info.name : (E ? '(typed or pasted)' : '(붙여넣기)')));
+    var note = $('parseNote');
+    if(note && !note.hidden && note.textContent.trim()){
+      lines.push((E ? '- App said: ' : '- 화면 안내: ') + note.textContent.replace(/\s+/g, ' ').trim().slice(0, 160));
+    }
+    lines.push(E ? '- What went wrong: (write here)' : '- 증상: (여기에 적어 주세요)');
+    lines.push(E ? '- Statement format: Excel / PDF / chat text / paper photo / other'
+                 : '- 명세서 양식: 엑셀 / PDF / 카톡 글 / 종이 사진 / 기타');
+    lines.push('');
+    lines.push(E ? '(Please leave item names and amounts out.)' : '(품목·금액 같은 명세서 내용은 넣지 마세요.)');
+    return lines.join('\n');
+  }
+
+  function fbIssueUrl(){
+    var title = (LANG === 'en') ? 'Statement format report' : '명세서 양식 제보';
+    return 'https://github.com/yyu7979-gif/20261210-1/issues/new'
+      + '?labels=feedback'
+      + '&title=' + encodeURIComponent(title)
+      + '&body=' + encodeURIComponent(fbFacts());
+  }
+
+  function refreshFeedbackLinks(){
+    var url = fbIssueUrl();
+    ['fbIssue','failFbIssue'].forEach(function(id){
+      var el = $(id);
+      if(el) el.setAttribute('href', url);
+    });
+    var pk = $('fbPickle');
+    if(pk){
+      pk.setAttribute('href', (LANG === 'en')
+        ? 'prompt:Reporting a statement format for the PriceLeak Guard beta'
+        : 'prompt:단가 감시기 명세서 양식 제보할래');
+    }
+  }
+
+  function copyFeedback(){
+    copyText(fbFacts()).then(function(ok){
+      toast(ok ? T('toastFbCopied') : T('toastFbCopyFail'));
+    });
+  }
+
+  function showFailFb(){
+    var box = $('failFb');
+    if(box) box.hidden = false;
+    refreshFeedbackLinks();
   }
 
   /* ═══════════════════════════════════════════
@@ -5035,11 +5513,23 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     // 지난번에 고른 언어·통화를 그대로 이어 쓴다
     loadPrefs();
 
-    // 개발용 자체 점검 화면은 주소에 ?dev=1 이 있을 때만 보인다
-    if($('checkCard')){
-      $('checkCard').hidden = !IS_DEV;
-      if(!IS_DEV) $('checkCard').setAttribute('aria-hidden', 'true');
-    }
+    // 개발용 자체 점검 화면은 주소에 ?dev=1 이 있을 때만 DOM에 그린다
+    if(IS_DEV) mountCheck();
+
+    // ── 검사 방식: 이번 달만(기본) / 지난달과 비교 ──
+    Array.prototype.forEach.call(document.querySelectorAll('#modeSeg button'), function(b){
+      b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
+    });
+    // 안내 문구·판정 안의 버튼(지난달 칸 열기 · 지난달 넣고 비교)
+    document.addEventListener('click', function(e){
+      var el = (e.target && e.target.closest) ? e.target.closest('[data-act]') : null;
+      if(!el) return;
+      var act = el.getAttribute('data-act');
+      if(act !== 'open-prev' && act !== 'mode-cmp') return;
+      setMode('compare', act === 'open-prev');
+      if($('prevField')) $('prevField').scrollIntoView({ behavior:'smooth', block:'center' });
+      if($('prevText')) setTimeout(function(){ try{ $('prevText').focus(); }catch(e){} }, 280);
+    });
 
     // ── 언어 KO|EN ──
     Array.prototype.forEach.call(document.querySelectorAll('#langSeg button'), function(b){
@@ -5109,6 +5599,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           setHints();
         }
         setTexts(data.prev, data.cur, { sampleKey: sp[0] });
+        setMode('compare', true);
         analyzeNow(true);
         toast(LANG === 'en' ? sp[2].en : sp[2].ko);
       });
@@ -5194,8 +5685,15 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       });
     });
 
-    // 자체 점검
-    $('runCheck').addEventListener('click', runCheck);
+    // 자체 점검 (?dev=1 일 때만 화면에 있다)
+    if($('runCheck')) $('runCheck').addEventListener('click', runCheck);
+
+    // 리포트 내보내기 · 제보
+    if($('csvBtn')) $('csvBtn').addEventListener('click', exportCsv);
+    if($('printBtn')) $('printBtn').addEventListener('click', printReport);
+    if($('fbCopy')) $('fbCopy').addEventListener('click', copyFeedback);
+    if($('failFbCopy')) $('failFbCopy').addEventListener('click', copyFeedback);
+    refreshFeedbackLinks();
 
     // 거래처 선택/등록 · 이력
     var vsel = $('vendorSelect');
@@ -5235,11 +5733,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if($('paperApply')) $('paperApply').addEventListener('click', function(){ paperApply('cur'); });
     if($('paperApplyPrev')) $('paperApplyPrev').addEventListener('click', function(){ paperApply('prev'); });
     paperBindTable();
-    ['visEndpoint','visKey','visModel'].forEach(function(id){
-      var el = $(id);
-      if(el) el.addEventListener('input', visSave);
-    });
-    visLoad();
+    if($('visToggle')) $('visToggle').addEventListener('click', visToggle);
 
     // 저장된 거래처 목록을 처음 불러온다
     refreshVendorOptions();

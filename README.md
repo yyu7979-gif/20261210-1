@@ -1,17 +1,26 @@
 # Price & Invoice Leak Guard · 단가·청구 오류 감시기
 
-A web tool for small businesses and sellers: drop in last month's and this month's statements —
-as **Excel, PDF, CSV, pasted text or a photo** — and it flags unit-price increases, math errors,
-duplicate charges and item changes before you pay.
+A web tool for small businesses and sellers: drop in **this month's statement alone** — or both
+this month's and last month's — as **Excel, PDF, CSV, pasted text or a photo**, and it flags
+math errors and duplicate charges at once, then unit-price increases and item changes when you add
+last month's statement, before you pay.
 
 **Live:** https://yyu7979-gif.github.io/20261210-1/
 
 ## What it checks
 
-- **Unit price changes** — same item, different unit price between the two statements.
-- **Math errors** — qty × unit price ≠ billed total, down to the cent.
-- **Duplicate charges** — identical lines billed twice (same date, same amount).
-- **Item changes** — what appeared this month and what dropped off.
+- **Math errors** — qty × unit price ≠ billed total, down to the cent. *(this month alone)*
+- **Duplicate charges** — identical lines billed twice (same date, same amount). *(this month alone)*
+- **Unit price changes** — same item, different unit price between the two statements. *(last month added)*
+- **Item changes** — what appeared this month and what dropped off. *(last month added)*
+
+## The two checks
+
+The input card leads with **"이번 달만 먼저 검사" (this month only)** — the first visitor needs one
+statement, nothing else. Switch to **"지난달과 비교" (compare with last month)** to reveal the
+last-month box; the report then adds price hikes and item changes. The report itself offers the
+same next step ("지난달 명세도 넣어 단가 인상까지 보기"), and loading a saved vendor baseline
+switches the mode for you.
 
 ## Inputs it accepts
 
@@ -25,19 +34,33 @@ duplicate charges and item changes before you pay.
 - **Photo of a paper statement** — table preview + manual correction
 - Files can also be dragged onto the input box.
 
+## Report export & feedback
+
+- **CSV export** — the audit report as a CSV file (UTF-8 with BOM, so Excel opens Korean properly):
+  summary block, then one row per finding with item, qty, unit price, billed total, amount and note.
+  Where downloads are unavailable (app webviews), the CSV text is copied to the clipboard instead.
+- **Print / PDF** — a dedicated print stylesheet prints only the report: header with month, vendor,
+  currency, basis and amount caught, the KPIs, findings, and a "calculated on this device" footer.
+  Everything else (inputs, samples, pricing, dev screen) is dropped.
+- **"인식이 잘 안 되나요? 양식 제보"** — sits at the bottom of the report and appears under the input
+  when a file could not be read. It copies a diagnostic note (version, language, currency, file name,
+  what the screen said) — item names and amounts are left out — and can open a GitHub issue with it,
+  or a Pickle prompt for a one-minute reply.
+
 ## Other features
 
-- **KO | EN** interface
+- **KO | EN** interface; only the samples for the current language are shown (KO 3 / EN 3)
 - **KRW / USD / EUR / GBP** with integer cents math — no floating-point drift
 - **Local history** per vendor in IndexedDB, 3-month trend, JSON backup
 - **Built-in self-test (49 checks)** — the engine runs on normal and abnormal data, Excel/PDF text
-  pipelines included, and reports each check. The screen is hidden from visitors and appears only
-  with `?dev=1` on the URL, so the public page stays commercial.
+  pipelines included, and reports each check. The screen is **not in the page at all**; it is mounted
+  only when the URL carries `?dev=1`, so the public page keeps no developer UI.
 
 ## Privacy
 
 All parsing and storage happen in your browser: Excel and PDF files are opened on the device and
-never uploaded. Nothing is sent anywhere unless you configure an OCR endpoint yourself.
+never uploaded. Nothing is sent anywhere unless you open **advanced settings** under the paper-photo
+card and connect a recognition server yourself — that panel is not built until you press the link.
 
 ## Run it
 
@@ -68,11 +91,18 @@ python3 build/build.py
 
 Edit `build/app.src.html`, not `index.html` — the built file is overwritten.
 
+## Version
+
+- **v1.2** — this-month-first flow, report CSV + print/PDF, format-report route, no developer UI in
+  the public page, language-matched samples.
+- v1.1 — Excel/PDF upload, dev self-check behind `?dev=1`, commercial pass.
+- v1.0 — first release.
+
 ## Notes
 
-- Paper-photo OCR needs an external endpoint; without one, the photo screen works as a manual
-  preview and entry aid.
+- Paper-photo OCR needs an external recognition server (advanced settings); without one, the photo
+  screen works as a manual preview and entry aid.
 
 ---
 
-문의: 이 저장소의 Issues를 이용해 주세요.
+문의: 이 저장소의 Issues를 이용해 주세요. (버그·명세서 양식 제보 모두 Issues로 받습니다.)
